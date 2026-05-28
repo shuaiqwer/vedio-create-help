@@ -6,7 +6,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { AI_PROVIDER_LABELS } from "@/lib/ai";
 import { navigation, systemStatus } from "@/lib/navigation";
+import { useStudioStore } from "@/stores/use-studio-store";
 
 function currentTitle(pathname: string) {
   return navigation.find((item) => item.href === pathname)?.title ?? "Dashboard";
@@ -14,6 +16,10 @@ function currentTitle(pathname: string) {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const aiProvider = useStudioStore((state) => state.aiProvider);
+  const localAiModel = useStudioStore((state) => state.localAiModel);
+  const openAiModel = useStudioStore((state) => state.openAiModel);
+  const currentModel = aiProvider === "local" ? localAiModel : openAiModel;
 
   return (
     <div className="min-h-screen px-4 pb-6 pt-4 lg:px-6">
@@ -104,6 +110,9 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <span className="chip">
                     <Command className="h-3.5 w-3.5" />
                     AI Director
+                  </span>
+                  <span className="chip border-white/10 bg-white/[0.05] text-white/78">
+                    {AI_PROVIDER_LABELS[aiProvider]} / {currentModel}
                   </span>
                   <span className="chip border-accent/30 bg-accent/10 text-accent">
                     <CircleDot className="h-3.5 w-3.5" />

@@ -1,8 +1,15 @@
 import { AppShell } from "@/components/chrome/app-shell";
 import { SectionCard } from "@/components/workspace/section-card";
 import type { WorkspaceContent } from "@/lib/content";
+import type { ReactNode } from "react";
 
-export function WorkspacePage({ content }: { content: WorkspaceContent }) {
+export function WorkspacePage({
+  content,
+  children
+}: {
+  content: WorkspaceContent;
+  children?: ReactNode;
+}) {
   return (
     <AppShell>
       <div className="space-y-6">
@@ -43,6 +50,8 @@ export function WorkspacePage({ content }: { content: WorkspaceContent }) {
             <SectionCard key={panel.title} panel={panel} />
           ))}
         </section>
+
+        {children}
 
         <section className="grid gap-6 xl:grid-cols-2">
           {content.secondaryPanels.map((panel) => (
